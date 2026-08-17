@@ -168,7 +168,7 @@ func (s *Service) Settle(req SettleRequest) (*Order, error) {
 	// Calculate settlement amounts.
 	var totalWeightMG int64
 	for _, item := range order.Items {
-		totalWeightMG += item.WeightMG
+		totalWeightMG += item.WeightMG * item.Quantity
 	}
 	itemValue := pricing.Amount(totalWeightMG * int64(lock.Price) / 1000)
 	makingCharge := pricing.Amount(int64(itemValue) * int64(s.makingRate) / 10000)
